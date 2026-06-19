@@ -22,11 +22,13 @@ let computerScore = 0;
 function playRound(humanChoice, computerChoice) {
     const humanWon = function() {
         console.log("human won! human score +1");
-        return humanScore + 1;
+        humanScore++;
+        return;
     };
     const computerWon = function() {
         console.log("computer won! computer score +1");
-        return computerScore + 1;
+        computerScore++;
+        return;
     };
 
     if (humanChoice === computerChoice) {
@@ -48,5 +50,25 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-const humanChoice = getHumanChoice().toLowerCase();
-const computerChoice = getComputerChoice().toLowerCase();
+function playGame() {
+    for (let i = 1; i <= 5; i++) {
+        const humanChoice = getHumanChoice().toLowerCase();
+        const computerChoice = getComputerChoice().toLowerCase();
+
+        playRound(humanChoice, computerChoice);
+        console.log({
+            human: humanScore,
+            computer: computerScore
+        });
+    }
+
+    if (humanScore < computerScore) {
+        console.log("Game is over... computer wins!");
+    } else {
+        console.log("Game is over... human wins!");
+    }
+
+    return humanscore = 0, computerScore = 0;
+}
+
+playGame()
